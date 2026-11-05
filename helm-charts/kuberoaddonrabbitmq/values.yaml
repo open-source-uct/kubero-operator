@@ -7,6 +7,26 @@ rabbitmq:
   ## Number of replicas
   replicaCount: 1
 
+  # Sin límites, RabbitMQ calcula su umbral de memoria sobre la del nodo entero
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+  # Cada revisión del chart ejecuta rabbitmq-diagnostics, que arranca una
+  # máquina virtual de Erlang: la de vida pasa a revisar el puerto AMQP, sin
+  # arrancar procesos; la de disponibilidad sigue con el chequeo real cada 30s.
+  customLivenessProbe:
+    tcpSocket:
+      port: amqp
+    initialDelaySeconds: 60
+    periodSeconds: 30
+    timeoutSeconds: 5
+    failureThreshold: 3
+
   ## Service monitor configuration for Prometheus metrics
   ## Prometheus plugin must be enabled to use this
   serviceMonitor:

@@ -2447,7 +2447,7 @@ spec:
         - --leader-election-id=kubero-operator
         - --zap-log-level=info
         - --max-concurrent-reconciles=2
-        image: ghcr.io/open-source-uct/kubero-operator/kuberoapp:v0.2.2-uct.2
+        image: ghcr.io/open-source-uct/kubero-operator/kuberoapp:v0.2.2-uct.3
         livenessProbe:
           httpGet:
             path: /healthz
@@ -2463,10 +2463,10 @@ spec:
           periodSeconds: 10
         resources:
           limits:
-            cpu: 1000m
+            cpu: "2"
             memory: 2Gi
           requests:
-            cpu: 100m
+            cpu: 500m
             memory: 256Mi
         securityContext:
           allowPrivilegeEscalation: false

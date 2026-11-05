@@ -4,13 +4,22 @@ mysql:
     tag: ""
 
   # Resource limits and requests
-  resources: {}
-    # limits:
-    #   cpu: 100m
-    #   memory: 128Mi
-    # requests:
-    #   cpu: 100m
-    #   memory: 128Mi
+  # Sin límites, una base descontrolada podía usar la CPU o la memoria del nodo
+  # entero. MySQL 8 usa ~350-400Mi en reposo (su buffer pool por defecto es de
+  # 128Mi): el límite de 1Gi deja holgura.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  # El chart revisa cada 10s con mysqladmin; cada 30s (vida) y 15s
+  # (disponibilidad) basta para detectar una base caída.
+  livenessProbe:
+    periodSeconds: 30
+  readinessProbe:
+    periodSeconds: 15
  
   ## Use Kubernetes Deployment instead of StatefulSet
   useDeployment: true

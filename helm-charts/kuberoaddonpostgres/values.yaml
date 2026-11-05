@@ -22,17 +22,26 @@ postgres:
     database: ""
 
   ## @section Resources
-  resources: {}
-    ## We usually recommend not to specify default resources and to leave this as a conscious
-    ## choice for the user. This also increases chances charts run on environments with little
-    ## resources, such as Minikube. If you do want to specify resources, uncomment the following
-    ## lines, adjust them as necessary, and remove the curly braces after 'resources:'.
-    # limits:
-    #   cpu: 500m
-    #   memory: 512Mi
-    # requests:
-    #   cpu: 250m
-    #   memory: 256Mi
+  # Sin límites, una base descontrolada podía usar la CPU o la memoria del nodo
+  # entero. En la UCT (11-2026) las bases de los addons usaban 25-40Mi y
+  # 40-60m en reposo: el límite deja holgura y la reserva es baja para no
+  # apartar CPU que no usan.
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  ## @section Liveness and readiness probes
+  # El chart revisa la vida cada 10s y la disponibilidad cada 5s, y cada
+  # revisión arranca pg_isready dentro del contenedor. Con 30s y 15s se sigue
+  # detectando una base caída en menos de 1,5 minutos.
+  livenessProbe:
+    periodSeconds: 30
+  readinessProbe:
+    periodSeconds: 15
 
   ## @section Persistence
   persistence:

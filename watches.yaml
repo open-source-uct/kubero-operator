@@ -1,4 +1,7 @@
 # Use the 'create api' subcommand to add watches to this file.
+# Todos los recursos se revisan cada 3m (el valor por defecto es 1m). Es la
+# revisión de respaldo cuando nada cambió: un cambio en el recurso se sigue
+# aplicando al momento.
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoApp
@@ -8,6 +11,7 @@
   version: v1alpha1
   kind: Kubero
   chart: helm-charts/kubero
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoPipeline
@@ -17,72 +21,90 @@
   version: v1alpha1
   kind: KuberoMysql
   chart: helm-charts/kuberomysql
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoPostgresql
   chart: helm-charts/kuberopostgresql
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoRedis
   chart: helm-charts/kuberoredis
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoMongoDB
   chart: helm-charts/kuberomongodb
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoElasticsearch
   chart: helm-charts/kuberoelasticsearch
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoCouchDB
   chart: helm-charts/kuberocouchdb
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoKafka
   chart: helm-charts/kuberokafka
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoMail
   chart: helm-charts/kuberomail
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoRabbitMQ
   chart: helm-charts/kuberorabbitmq
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoMemcached
   chart: helm-charts/kuberomemcached
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoPrometheus
   chart: helm-charts/kuberoprometheus
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoBuild
   chart: helm-charts/kuberobuild
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoAddonMysql
   chart: helm-charts/kuberoaddonmysql
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoAddonPostgres
   chart: helm-charts/kuberoaddonpostgres
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoAddonRedis
   chart: helm-charts/kuberoaddonredis
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoAddonRabbitmq
   chart: helm-charts/kuberoaddonrabbitmq
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoAddonMongodb
   chart: helm-charts/kuberoaddonmongodb
+  reconcilePeriod: 3m
 - group: application.kubero.dev
   version: v1alpha1
   kind: KuberoAddonMemcached
   chart: helm-charts/kuberoaddonmemcached
+  reconcilePeriod: 3m
 #+kubebuilder:scaffold:watch

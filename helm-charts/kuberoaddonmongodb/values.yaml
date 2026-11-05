@@ -8,13 +8,30 @@ mongodb:
     tag: ""
 
   ## Resource limits and requests
-  resources: {}
-    # limits:
-    #   cpu: 100m
-    #   memory: 128Mi
-    # requests:
-    #   cpu: 100m
-    #   memory: 128Mi
+  # Sin límite, MongoDB calcula su caché (WiredTiger) sobre la memoria del nodo
+  # entero y puede crecer varios GiB. En la UCT (11-2026) usaba ~350Mi: el
+  # límite de 1Gi deja holgura y hace que la caché se ajuste a él.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+  # Las sondas del chart ejecutan mongosh (un proceso Node.js) cada 10s, dos
+  # veces: ~0,3-0,4 cores constantes solo en eso. La de vida pasa a revisar el
+  # puerto, sin arrancar procesos; la de disponibilidad sigue haciendo un ping
+  # real, cada 30s.
+  customLivenessProbe:
+    tcpSocket:
+      port: mongodb
+    initialDelaySeconds: 30
+    periodSeconds: 20
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readinessProbe:
+    periodSeconds: 30
 
   ## Parameters to build a MongoDB replica set (HA mode)
   replicaSet:

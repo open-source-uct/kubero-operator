@@ -9,13 +9,20 @@ redis:
     enabled: false
 
   ## Resource limits and requests (for Redis)
-  resources: {}
-    # limits:
-    #   cpu: 100m
-    #   memory: 128Mi
-    # requests:
-    #   cpu: 100m
-    #   memory: 128Mi
+  # Sin límites, un Redis descontrolado podía usar la memoria del nodo entero
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  # El chart revisa cada 10s con redis-cli; cada 30s (vida) y 15s
+  # (disponibilidad) basta para detectar una caída.
+  livenessProbe:
+    periodSeconds: 30
+  readinessProbe:
+    periodSeconds: 15
 
   ## Use Kubernetes Deployment instead of StatefulSet when in Non-HA mode
   useDeploymentWhenNonHA: true
