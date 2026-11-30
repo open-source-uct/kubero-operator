@@ -1,20 +1,63 @@
+{{- /*
+Cronjobs de la app. Antes solo tenían imagen y comando: no recibían las
+variables de entorno de la app (una tarea que usa la base de datos tenía que
+llevar la contraseña escrita en el comando) y no tenían límites de CPU ni de
+memoria, así que se saltaban el tamaño de pod elegido. Ahora usan las mismas
+variables y los mismos recursos que la app, no pueden escalar privilegios y no
+montan el token de la cuenta de servicio, que una tarea no necesita.
+*/ -}}
 {{- range .Values.cronjobs }}
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: {{ .name }}
+  labels:
+    {{- include "kuberoapp.labels" $ | nindent 4 }}
 spec:
   schedule: {{ .schedule | quote }}
   jobTemplate:
     spec:
       template:
         spec:
+          automountServiceAccountToken: false
+          {{- with $.Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with $.Values.podSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           containers:
           - name: {{ .name }}
             image: {{ .image }}
             imagePullPolicy: IfNotPresent
             command:
               {{- toYaml .command | nindent 14 }}
+            env:
+              - name: PROC_TYPE
+                value: cronjob
+              {{- range $.Values.envVars }}
+              - name: {{ .name }}
+                value: {{ .value | quote }}
+              {{- end }}
+            {{- with $.Values.resources }}
+            resources:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+          {{- with $.Values.nodeSelector }}
+          nodeSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with $.Values.tolerations }}
+          tolerations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           restartPolicy: {{ .restartPolicy }}
 ---
 {{- end }}
